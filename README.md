@@ -43,10 +43,11 @@
 
 - DSH 版本 ≥ `0.2.2-rc.5`
 - 本机可用 pnpm（DSH 安装插件时使用）
+- 能访问 `github.com` 的 Git 服务（若不能，见下方「网络受限」方式）
 
 本包是**纯预设声明**，不含可执行 JS；安装后启用的是 DSH 自带的插件。
 
-### 方式 A：图形界面（推荐）
+### 方式一：插件页 / Agent 安装（推荐）
 
 打开 DSH 的 **插件（Plugins）** 页面 → 安装 → 填入：
 
@@ -54,23 +55,29 @@
 https://github.com/BukSeong/dsh-designer-mode
 ```
 
-安装完成后，bundle 会默认启用。
-
-### 方式 B：让 Agent 安装
-
-在标准模式或创造模式下对 Agent 说：
+或直接对 Agent（标准模式 / 创造模式）说：
 
 > 安装 bundle：https://github.com/BukSeong/dsh-designer-mode
 
-Agent 会调用 `plugin_manager` 的 `install_bundle`。该操作需要 Full Permission 或一次审批。
+Agent 会调用 `plugin_manager` 的 `install_bundle`；该操作需要 Full Permission 或一次审批。
 
-### 方式 C：命令行
+### 方式二：网络受限（连接 `github.com` 超时）
+
+部分网络无法直连 `github.com` 的 Git 服务（报 `connection to github.com timed out`），但 GitHub 的压缩包 CDN 可用。把安装地址换成：
+
+```
+https://codeload.github.com/BukSeong/dsh-designer-mode/tar.gz/refs/heads/main
+```
+
+这是 GitHub 的源码压缩包直链，绕过 Git 协议；升级时重新安装即可。
+
+### 方式三：命令行
 
 ```bash
 dsh plugin --profile desktop add github:BukSeong/dsh-designer-mode
 ```
 
-然后到 **插件** 页面启用 `dsh-designer-mode`；若当前 profile 不支持热应用，重启 DSH。
+随后在 **插件** 页面启用 `dsh-designer-mode`（这一步会把 bundle 加入 profile 的启用列表）；若 profile 不支持热应用，重启 DSH。
 
 ### 验证安装
 
@@ -105,14 +112,15 @@ dsh plugin --profile desktop add github:BukSeong/dsh-designer-mode
 - 图形界面：**插件** 页面移除 `dsh-designer-mode`
 - 或让 Agent 调用 `plugin_manager` 的 `remove_bundle`，目标 `dsh-designer-mode`
 
-移除后如需清理 profile 残留依赖，可执行 `dsh plugin --profile desktop remove dsh-designer-mode`。
-
 ---
 
 ## 常见问题
 
 **模式列表里没有「设计师模式」？**
 确认 bundle 已启用；刷新页面；或重启 DSH（取决于 profile 是否支持热应用）。
+
+**安装时报 `connection to github.com timed out after 5000ms`？**
+你的网络无法直连 GitHub 的 Git 服务。改用「方式二」的 codeload 压缩包地址。
 
 **显示 broken / 激活失败？**
 多半是 DSH 版本过低。检查 `engines.dsh` 要求 ≥ `0.2.2-rc.5`。
