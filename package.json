@@ -1,0 +1,30 @@
+{
+  "name": "dsh-designer-mode",
+  "version": "1.0.0",
+  "description": "设计师模式（DSH 第六模式）：多轮交互问卷 → 设计规格 → 供创造模式使用的提示词；只问不造。",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BukSeong/dsh-designer-mode.git"
+  },
+  "homepage": "https://github.com/BukSeong/dsh-designer-mode#readme",
+  "bugs": {
+    "url": "https://github.com/BukSeong/dsh-designer-mode/issues"
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "agent-preset",
+    "mode",
+    "designer"
+  ],
+  "engines": {
+    "dsh": ">=0.2.2-rc.5"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}
